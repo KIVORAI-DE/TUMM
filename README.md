@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="tumm-logo.png" alt="TUMM – The Ultimate Magic Mirror" width="800">
+</p>
+
 # TUMM — The Ultimate Magic Mirror
 
 **One Mirror. Everything Connected.**
