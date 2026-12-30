@@ -1,5 +1,37 @@
 # TUMM – The Ultimate Magic Mirror
 
+## V8.6.8 – Monitorabhängige Speicherbereinigung
+
+**Datum:** 30.12.2026  
+**Status:** Entwicklungsstand installiert; Langzeitprüfung läuft.
+
+- Physischer Monitorzustand als Voraussetzung für automatische JavaScript-Speicherbereinigung (Garbage Collection).
+- Erste Bereinigung frühestens fünf Minuten nach Abschaltung; weitere Versuche frühestens nach 30 Minuten. Bei aktivem oder unbekanntem Monitorzustand keine geplante Bereinigung.
+- Bestehender Fünf-Minuten-Diagnosezyklus genutzt; keine zusätzlichen Cronjobs.
+- Vorher-/Nachher-Messung von DOM-Knoten, Event-Listenern, JavaScript-Heap und Renderer-RAM sowie Dauer und Ergebnis.
+- Letzte Bereinigung dauerhaft im Diagnostics Center sichtbar; eigener Datensatz im CSV-Gesamtexport.
+- Memory-Watchdog bleibt unabhängig und unverändert aktiv.
+- SHA256-Sicherungen und Syntaxprüfungen erfolgreich; Neustart ausgelöst.
+- Wirksamkeit der automatischen Bereinigung und Langzeitstabilität noch zu bestätigen.
+
+## V8.6.1–V8.6.7 – Diagnose und Ressourcenoptimierung
+
+**Zeitraum:** 29.–30.12.2026
+
+- V8.6.1: Listener-Profiler zur Analyse wiederholter Ereignisregistrierungen.
+- V8.6.2: Growth-Profiler mit DOM-, Listener- und Garbage-Collection-Vergleich.
+- V8.6.3: Newsfeed-Ereignissteuerung und Freigabe von Bild-Handlern optimiert.
+- V8.6.4: Digitale Uhr aktualisiert vorhandene Textknoten statt wiederholtem DOM-Neuaufbau. Im Kurztest DOM-Erstellungsaufrufe von 832 auf 43 reduziert; kein verbleibender Listener-Anstieg nach GC.
+- V8.6.5: Layout-Profiler zur Zuordnung CPU-intensiver Layoutaufrufe.
+- V8.6.6: Wetter-Layout-Rückkopplung reduziert. Vergleichsprofil: 6.326 ms auf 0 ms gemessene Wetter-Layoutzeit; Ergebnis gilt für den Kurztest.
+- V8.6.7: Geschützte lokale Kamerafehlerdiagnostik aktiviert; keine Rohprotokolle veröffentlicht.
+- Zwischenprüfung vor V8.6.8: durchschnittliche Renderer-CPU-Last von 130,5 % auf 51,4 % eines CPU-Kerns gesunken; durchschnittlicher Renderer-RAM ca. 258 MiB im späteren Messzeitraum. Die Messzeiträume sind unterschiedlich; ein dauerhaft stabiler Betrieb ist noch nachzuweisen.
+
+> V8.5 bleibt die zuletzt intern abgenommene Produktivversion. Der aktuelle Entwicklungsstand V8.6.8 wird als öffentliche Dokumentationsvorschau veröffentlicht; Quellcode, Installationspakete und plattformübergreifende Freigabe folgen nach Prüfung.
+
+---
+
+
 > Öffentliche, datenschutzbereinigte Entwicklungshistorie. V8.5 wurde intern produktiv freigegeben; die Veröffentlichung des Quellcodes und die plattformübergreifende Release-Abnahme stehen noch aus. Individuelle Konfigurationen und lokale Sicherungspfade sind ausgelassen.
 
 [Zurück zur Projektübersicht](README.md)
